@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Language SEO / AEO / GEO — Complete Implementation Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #4f6ef7;
+    --accent2: #e8476a;
+    --accent3: #f7c84f;
+    --accent4: #47e8a0;
+    --text: #e8e8f0;
+    --text-dim: #8888aa;
+    --text-dimmer: #555570;
+    --lang-th: #4f6ef7;
+    --lang-en: #47e8a0;
+    --lang-zh: #e8476a;
+    --lang-ja: #f7c84f;
+    --mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans Thai', var(--mono), sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0a0f 0%, #111128 50%, #0a0a0f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(79,110,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(232,71,106,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .header-sub {
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 600px;
+  }
+  .lang-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .lang-pill {
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .pill-th { background: rgba(79,110,247,0.15); color: var(--lang-th); border: 1px solid rgba(79,110,247,0.3); }
+  .pill-en { background: rgba(71,232,160,0.12); color: var(--lang-en); border: 1px solid rgba(71,232,160,0.25); }
+  .pill-zh { background: rgba(232,71,106,0.12); color: var(--lang-zh); border: 1px solid rgba(232,71,106,0.25); }
+  .pill-ja { background: rgba(247,200,79,0.12); color: var(--lang-ja); border: 1px solid rgba(247,200,79,0.25); }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-item {
+    padding: 16px 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-item:hover { color: var(--text); border-bottom-color: var(--border); }
+  .nav-item.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 40px 80px; }
+
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* SECTION HEADING */
+  .section-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .section-desc {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 36px;
+    max-width: 700px;
+  }
+
+  h3 {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin: 32px 0 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+  }
+
+  h4 {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 20px 0 8px;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+    line-height: 1.8;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .lang-card {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .lang-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .lang-card.th::before { background: var(--lang-th); }
+  .lang-card.en::before { background: var(--lang-en); }
+  .lang-card.zh::before { background: var(--lang-zh); }
+  .lang-card.ja::before { background: var(--lang-ja); }
+  .lang-card.th { border: 1px solid rgba(79,110,247,0.2); }
+  .lang-card.en { border: 1px solid rgba(71,232,160,0.2); }
+  .lang-card.zh { border: 1px solid rgba(232,71,106,0.2); }
+  .lang-card.ja { border: 1px solid rgba(247,200,79,0.2); }
+  .lang-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .lang-card.th .lang-label { color: var(--lang-th); }
+  .lang-card.en .lang-label { color: var(--lang-en); }
+  .lang-card.zh .lang-label { color: var(--lang-zh); }
+  .lang-card.ja .lang-label { color: var(--lang-ja); }
+  .lang-card ul { list-style: none; }
+  .lang-card ul li {
+    font-size: 12px;
+    color: var(--text-dim);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+  }
+  .lang-card ul li:last-child { border-bottom: none; }
+  .lang-card ul li span { color: var(--text); }
+
+  /* CODE BLOCKS */
+  .code-wrap {
+    background: #0d0d15;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 16px 0;
+    overflow: hidden;
+  }
+  .code-header {
+    background: var(--surface2);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .code-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+  .code-lang {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: rgba(79,110,247,0.15);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  pre {
+    padding: 20px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.8;
+    color: #c8d3f5;
+  }
+  .hl-key { color: #7dcfff; }
+  .hl-val { color: #9ece6a; }
+  .hl-str { color: #e0af68; }
+  .hl-comment { color: #565f89; font-style: italic; }
+  .hl-attr { color: #bb9af7; }
+  .hl-tag { color: #f7768e; }
+
+  /* TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead { background: var(--surface2); }
+  th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 16px;
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(42,42,58,0.5);
+    vertical-align: top;
+    font-size: 13px;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(79,110,247,0.03); }
+  td strong { color: var(--text); font-weight: 600; }
+  .check { color: var(--accent4); }
+  .warn { color: var(--accent3); }
+  .bad { color: var(--accent2); }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    border-left: 3px solid;
+  }
+  .alert-warn { background: rgba(247,200,79,0.07); border-color: var(--accent3); color: var(--accent3); }
+  .alert-info { background: rgba(79,110,247,0.07); border-color: var(--accent); color: #8ba0f8; }
+  .alert-danger { background: rgba(232,71,106,0.07); border-color: var(--accent2); color: #f08090; }
+  .alert-ok { background: rgba(71,232,160,0.07); border-color: var(--accent4); color: #6fedb8; }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background: rgba(79,110,247,0.15);
+    border: 1px solid rgba(79,110,247,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    counter-increment: step;
+  }
+  .step-body { flex: 1; }
+  .step-title { font-family: var(--mono); font-size: 13px; color: #fff; margin-bottom: 6px; }
+  .step-desc { font-size: 13px; color: var(--text-dim); }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-left: 6px;
+  }
+  .badge-th { background: rgba(79,110,247,0.2); color: var(--lang-th); }
+  .badge-en { background: rgba(71,232,160,0.15); color: var(--lang-en); }
+  .badge-zh { background: rgba(232,71,106,0.15); color: var(--lang-zh); }
+  .badge-ja { background: rgba(247,200,79,0.15); color: var(--lang-ja); }
+  .badge-all { background: rgba(255,255,255,0.08); color: var(--text); }
+
+  /* ROAD MAP */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 700px) { .roadmap { grid-template-columns: 1fr; } }
+  .roadmap-month {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .month-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+    margin-bottom: 6px;
+  }
+  .month-title {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .roadmap-month ul { list-style: none; }
+  .roadmap-month ul li {
+    font-size: 12px;
+    color: var(--text-dim);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(42,42,58,0.5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .roadmap-month ul li:last-child { border-bottom: none; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; min-width: 5px; }
+
+  /* MISC */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  ul.checklist { list-style: none; margin: 8px 0 16px; }
+  ul.checklist li {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 5px 0;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  ul.checklist li::before {
+    content: '□';
+    color: var(--text-dimmer);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">TCT Internal Reference — SEO / AEO / GEO</div>
+  <h1>Multi-Language Search Optimization<br>Complete Implementation Guide</h1>
+  <p class="header-sub">hreflang · Schema.org · LLMs.txt · AEO · GEO — covering 4 languages for Thailand market</p>
+  <div class="lang-pills">
+    <span class="lang-pill pill-th">🇹🇭 ไทย (TH)</span>
+    <span class="lang-pill pill-en">🇬🇧 English (EN)</span>
+    <span class="lang-pill pill-zh">🇨🇳 中文 (ZH)</span>
+    <span class="lang-pill pill-ja">🇯🇵 日本語 (JA)</span>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-item active" onclick="showSection('hreflang')">01 · hreflang</div>
+  <div class="nav-item" onclick="showSection('schema')">02 · Schema.org</div>
+  <div class="nav-item" onclick="showSection('llmstxt')">03 · LLMs.txt</div>
+  <div class="nav-item" onclick="showSection('aeo')">04 · AEO Content</div>
+  <div class="nav-item" onclick="showSection('keyword')">05 · Keyword Strategy</div>
+  <div class="nav-item" onclick="showSection('geo')">06 · GEO Monitoring</div>
+  <div class="nav-item" onclick="showSection('roadmap')">07 · Roadmap</div>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECTION 1: HREFLANG -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="hreflang" class="section active">
+  <div class="section-title">Layer 1 — Technical Foundation</div>
+  <h2>hreflang Implementation</h2>
+  <p class="section-desc">บอก Google ว่าแต่ละ URL serve ภาษา/ประเทศไหน — ต้องทำก่อนทุกอย่าง ผิดพลาดที่นี่จะทำให้ Google สับสนทั้งไซต์</p>
+
+  <h3>Language + Region Code สำหรับ 4 ภาษา</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>ภาษา</th><th>hreflang Code</th><th>ตัวอย่าง URL</th><th>หมายเหตุ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ไทย</strong></td><td><code>th</code> หรือ <code>th-TH</code></td><td>/th/page/</td><td>ใช้ <code>th</code> ถ้า serve เฉพาะ TH</td></tr>
+        <tr><td><strong>English</strong></td><td><code>en</code> หรือ <code>en-US</code> / <code>en-GB</code></td><td>/en/page/</td><td><code>en</code> = global English แนะนำสำหรับ SEA</td></tr>
+        <tr><td><strong>中文 Simplified</strong></td><td><code>zh-Hans</code> หรือ <code>zh-CN</code></td><td>/zh/page/ หรือ /zh-hans/page/</td><td>Simplified สำหรับ CN/SG</td></tr>
+        <tr><td><strong>中文 Traditional</strong></td><td><code>zh-Hant</code> หรือ <code>zh-TW</code></td><td>/zh-tw/page/</td><td>TW/HK ใช้ Traditional</td></tr>
+        <tr><td><strong>日本語</strong></td><td><code>ja</code> หรือ <code>ja-JP</code></td><td>/ja/page/</td><td>ใช้ <code>ja</code> ถ้ามีแค่ภาษาเดียว</td></tr>
+        <tr><td><strong>x-default</strong></td><td><code>x-default</code></td><td>/page/ (homepage / EN)</td><td>Fallback สำหรับ users ที่ไม่ match ภาษาไหน</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>วิธี Implement: 3 ทาง เลือก 1</h3>
+
+  <h4>ทาง A — HTML &lt;head&gt; (แนะนำสุดสำหรับไซต์ทั่วไป)</h4>
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">วางใน &lt;head&gt; ทุก page — ต้องมีครบทุก language variant + x-default</span>
+      <span class="code-lang">HTML</span>
+    </div>
+    <pre><span class="hl-comment">&lt;!-- PAGE: /th/air-conditioners/ --&gt;</span>
+<span class="hl-tag">&lt;link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"th"</span>     <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/th/air-conditioners/"</span> <span class="hl-tag">/&gt;</span>
+<span class="hl-tag">&lt;link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"en"</span>     <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/en/air-conditioners/"</span> <span class="hl-tag">/&gt;</span>
+<span class="hl-tag">&lt;link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"zh-Hans"</span> <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/zh/air-conditioners/"</span> <span class="hl-tag">/&gt;</span>
+<span class="hl-tag">&lt;link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"ja"</span>     <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/ja/air-conditioners/"</span> <span class="hl-tag">/&gt;</span>
+<span class="hl-tag">&lt;link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"x-default"</span> <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/en/air-conditioners/"</span> <span class="hl-tag">/&gt;</span>
+
+<span class="hl-comment">&lt;!-- ⚠️ กฎ Bidirectional: page ภาษา ZH ต้องมีโค้ดชุดเดียวกันนี้เหมือนกัน --&gt;</span></pre>
+  </div>
+
+  <h4>ทาง B — XML Sitemap (แนะนำสำหรับไซต์ขนาดใหญ่ 1,000+ pages)</h4>
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">sitemap.xml — ไม่ต้องแก้ HTML ทีละหน้า</span>
+      <span class="code-lang">XML</span>
+    </div>
+    <pre><span class="hl-tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="hl-tag">&lt;urlset xmlns</span>=<span class="hl-str">"http://www.sitemaps.org/schemas/sitemap/0.9"</span>
+        <span class="hl-attr">xmlns:xhtml</span>=<span class="hl-str">"http://www.w3.org/1999/xhtml"</span><span class="hl-tag">&gt;</span>
+
+  <span class="hl-tag">&lt;url&gt;</span>
+    <span class="hl-tag">&lt;loc&gt;</span>https://panasonic.com/th/air-conditioners/<span class="hl-tag">&lt;/loc&gt;</span>
+    <span class="hl-tag">&lt;xhtml:link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"th"</span>
+               <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/th/air-conditioners/"</span><span class="hl-tag">/&gt;</span>
+    <span class="hl-tag">&lt;xhtml:link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"en"</span>
+               <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/en/air-conditioners/"</span><span class="hl-tag">/&gt;</span>
+    <span class="hl-tag">&lt;xhtml:link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"zh-Hans"</span>
+               <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/zh/air-conditioners/"</span><span class="hl-tag">/&gt;</span>
+    <span class="hl-tag">&lt;xhtml:link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"ja"</span>
+               <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/ja/air-conditioners/"</span><span class="hl-tag">/&gt;</span>
+    <span class="hl-tag">&lt;xhtml:link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"alternate"</span> <span class="hl-attr">hreflang</span>=<span class="hl-str">"x-default"</span>
+               <span class="hl-attr">href</span>=<span class="hl-str">"https://panasonic.com/en/air-conditioners/"</span><span class="hl-tag">/&gt;</span>
+  <span class="hl-tag">&lt;/url&gt;</span>
+
+  <span class="hl-comment">&lt;!-- Repeat กลุ่ม &lt;url&gt; เดียวกันสำหรับ /en/, /zh/, /ja/ versions ด้วย --&gt;</span>
+
+<span class="hl-tag">&lt;/urlset&gt;</span></pre>
+  </div>
+
+  <div class="alert alert-danger">
+    <strong>❌ ข้อผิดพลาด #1 — ทำทิศทางเดียว (Unidirectional)</strong><br>
+    ถ้า /th/ page ชี้ไปหา /zh/ แต่ /zh/ page ไม่ชี้กลับมา /th/ → Google จะ ignore hreflang ทั้งคู่<br>
+    กฎ: <strong>ทุก page ต้องชี้ถึงกันครบวงจร</strong>
+  </div>
+  <div class="alert alert-warn">
+    <strong>⚠️ ข้อผิดพลาด #2 — Implement ซ้ำซ้อน</strong><br>
+    เลือก <strong>แค่ 1 วิธี</strong> — HTML head หรือ XML sitemap หรือ HTTP header อย่าทำทั้ง 3 พร้อมกัน
+  </div>
+
+  <hr class="divider">
+
+  <h3>URL Structure Decision Matrix</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Structure</th><th>ตัวอย่าง</th><th>Domain Authority</th><th>Setup ยาก</th><th>แนะนำเมื่อ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Subdirectory ✅</strong></td><td>/th/ /en/ /zh/ /ja/</td><td class="check">รวมกัน (ดีที่สุด)</td><td class="check">ง่าย</td><td>แนะนำสำหรับไซต์ส่วนใหญ่</td></tr>
+        <tr><td><strong>Subdomain</strong></td><td>th.site.com</td><td class="warn">แยกกัน (อ่อนกว่า)</td><td class="warn">ปานกลาง</td><td>Server แยก infra จริงๆ</td></tr>
+        <tr><td><strong>ccTLD</strong></td><td>site.co.th / site.cn</td><td class="bad">แยกอิสระ</td><td class="bad">ยาก + แพง</td><td>Enterprise + budget สูง</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECTION 2: SCHEMA.ORG -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="schema" class="section">
+  <div class="section-title">Layer 2 — Structured Data</div>
+  <h2>Schema.org Multi-Language Templates</h2>
+  <p class="section-desc">Schema ต้องมี <code>inLanguage</code> field เพื่อให้ AI models รู้ว่าแต่ละ page serve audience ไหน — ขาดสิ่งนี้ GEO จะ confuse brand entity</p>
+
+  <h3>WebPage Schema + inLanguage (ทุกหน้าต้องมี)</h3>
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">WebPage Schema — แยก 4 ภาษา</span>
+      <span class="code-lang">JSON-LD</span>
+    </div>
+    <pre><span class="hl-comment">// ===== ภาษาไทย (TH) =====</span>
+{
+  <span class="hl-key">"@context"</span>: <span class="hl-str">"https://schema.org"</span>,
+  <span class="hl-key">"@type"</span>: <span class="hl-str">"WebPage"</span>,
+  <span class="hl-key">"name"</span>: <span class="hl-str">"เครื่องปรับอากาศ Panasonic — ประหยัดไฟเบอร์ 5"</span>,
+  <span class="hl-key">"description"</span>: <span class="hl-str">"แอร์บ้าน Panasonic ระบบ Inverter ประหยัดไฟ รับประกัน 10 ปี"</span>,
+  <span class="hl-key">"url"</span>: <span class="hl-str">"https://panasonic.com/th/air-conditioners/"</span>,
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"th"</span>,                    <span class="hl-comment">// ← สำคัญมาก</span>
+  <span class="hl-key">"isPartOf"</span>: { <span class="hl-key">"@type"</span>: <span class="hl-str">"WebSite"</span>, <span class="hl-key">"name"</span>: <span class="hl-str">"Panasonic Thailand"</span> }
+}
+
+<span class="hl-comment">// ===== English (EN) =====</span>
+{
+  <span class="hl-key">"@context"</span>: <span class="hl-str">"https://schema.org"</span>,
+  <span class="hl-key">"@type"</span>: <span class="hl-str">"WebPage"</span>,
+  <span class="hl-key">"name"</span>: <span class="hl-str">"Panasonic Air Conditioners — Energy Saving Inverter"</span>,
+  <span class="hl-key">"description"</span>: <span class="hl-str">"Panasonic inverter air conditioners for Thai climate. 5-Star energy rating, 10-year warranty."</span>,
+  <span class="hl-key">"url"</span>: <span class="hl-str">"https://panasonic.com/en/air-conditioners/"</span>,
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"en"</span>
+}
+
+<span class="hl-comment">// ===== 中文 Simplified (ZH) =====</span>
+{
+  <span class="hl-key">"@context"</span>: <span class="hl-str">"https://schema.org"</span>,
+  <span class="hl-key">"@type"</span>: <span class="hl-str">"WebPage"</span>,
+  <span class="hl-key">"name"</span>: <span class="hl-str">"松下变频空调 — 节能省电"</span>,
+  <span class="hl-key">"description"</span>: <span class="hl-str">"松下（Panasonic）变频空调，适合泰国气候，5星节能认证，10年保修"</span>,
+  <span class="hl-key">"url"</span>: <span class="hl-str">"https://panasonic.com/zh/air-conditioners/"</span>,
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"zh-Hans"</span>
+}
+
+<span class="hl-comment">// ===== 日本語 (JA) =====</span>
+{
+  <span class="hl-key">"@context"</span>: <span class="hl-str">"https://schema.org"</span>,
+  <span class="hl-key">"@type"</span>: <span class="hl-str">"WebPage"</span>,
+  <span class="hl-key">"name"</span>: <span class="hl-str">"パナソニックエアコン — インバーター省エネ"</span>,
+  <span class="hl-key">"description"</span>: <span class="hl-str">"パナソニックのインバーターエアコン。タイの気候に最適、省エネ5スター認定、10年保証"</span>,
+  <span class="hl-key">"url"</span>: <span class="hl-str">"https://panasonic.com/ja/air-conditioners/"</span>,
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"ja"</span>
+}</pre>
+  </div>
+
+  <h3>Organization Schema — Multi-language alternateName</h3>
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">วางที่ Homepage ทุกภาษา — ช่วยให้ AI รู้จัก Brand ในทุก script</span>
+      <span class="code-lang">JSON-LD</span>
+    </div>
+    <pre>{
+  <span class="hl-key">"@context"</span>: <span class="hl-str">"https://schema.org"</span>,
+  <span class="hl-key">"@type"</span>: <span class="hl-str">"Organization"</span>,
+  <span class="hl-key">"name"</span>: <span class="hl-str">"Panasonic Thailand"</span>,
+  <span class="hl-key">"alternateName"</span>: [
+    <span class="hl-str">"Panasonic"</span>,                    <span class="hl-comment">// EN</span>
+    <span class="hl-str">"พานาโซนิค ไทยแลนด์"</span>,           <span class="hl-comment">// TH</span>
+    <span class="hl-str">"松下电器（泰国）"</span>,               <span class="hl-comment">// ZH Simplified</span>
+    <span class="hl-str">"パナソニック タイランド"</span>          <span class="hl-comment">// JA</span>
+  ],
+  <span class="hl-key">"url"</span>: <span class="hl-str">"https://panasonic.com/th"</span>,
+  <span class="hl-key">"description"</span>: <span class="hl-str">"Official Panasonic distributor in Thailand for air conditioners, LUMIX cameras, and home appliances since 1963."</span>,
+  <span class="hl-key">"foundingDate"</span>: <span class="hl-str">"1963"</span>,
+  <span class="hl-key">"contactPoint"</span>: {
+    <span class="hl-key">"@type"</span>: <span class="hl-str">"ContactPoint"</span>,
+    <span class="hl-key">"contactType"</span>: <span class="hl-str">"customer service"</span>,
+    <span class="hl-key">"availableLanguage"</span>: [<span class="hl-str">"Thai"</span>, <span class="hl-str">"English"</span>, <span class="hl-str">"Chinese"</span>, <span class="hl-str">"Japanese"</span>]
+  },
+  <span class="hl-key">"sameAs"</span>: [
+    <span class="hl-str">"https://en.wikipedia.org/wiki/Panasonic"</span>,
+    <span class="hl-str">"https://www.wikidata.org/wiki/Q56458"</span>,
+    <span class="hl-str">"https://www.facebook.com/PanasonicThailand"</span>
+  ]
+}</pre>
+  </div>
+
+  <h3>Product Schema — Multi-language (แยกไฟล์ per language)</h3>
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">ตัวอย่าง: Panasonic AC Product page แต่ละภาษา</span>
+      <span class="code-lang">JSON-LD</span>
+    </div>
+    <pre><span class="hl-comment">// /th/air-conditioners/cs-xu18ykt/</span>
+{
+  <span class="hl-key">"@context"</span>: <span class="hl-str">"https://schema.org"</span>,
+  <span class="hl-key">"@type"</span>: <span class="hl-str">"Product"</span>,
+  <span class="hl-key">"name"</span>: <span class="hl-str">"แอร์บ้าน Panasonic Inverter 18,000 BTU รุ่น CS-XU18YKT"</span>,
+  <span class="hl-key">"description"</span>: <span class="hl-str">"แอร์ระบบ Inverter ประหยัดไฟเบอร์ 5 ขนาด 18,000 BTU เหมาะห้อง 24-30 ตรม."</span>,
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"th"</span>,
+  <span class="hl-key">"sku"</span>: <span class="hl-str">"CS-XU18YKT"</span>,
+  <span class="hl-key">"brand"</span>: { <span class="hl-key">"@type"</span>: <span class="hl-str">"Brand"</span>, <span class="hl-key">"name"</span>: <span class="hl-str">"Panasonic"</span> },
+  <span class="hl-key">"offers"</span>: {
+    <span class="hl-key">"@type"</span>: <span class="hl-str">"Offer"</span>,
+    <span class="hl-key">"priceCurrency"</span>: <span class="hl-str">"THB"</span>,
+    <span class="hl-key">"price"</span>: <span class="hl-str">"24900"</span>,
+    <span class="hl-key">"availability"</span>: <span class="hl-str">"https://schema.org/InStock"</span>,
+    <span class="hl-key">"priceValidUntil"</span>: <span class="hl-str">"2026-12-31"</span>
+  }
+}
+
+<span class="hl-comment">// /zh/air-conditioners/cs-xu18ykt/ — เหมือนกัน แต่เปลี่ยน name, description, inLanguage</span>
+{
+  <span class="hl-key">"name"</span>: <span class="hl-str">"松下变频空调 18000 BTU 型号 CS-XU18YKT"</span>,
+  <span class="hl-key">"description"</span>: <span class="hl-str">"松下变频空调，18000 BTU，适用面积24-30平方米，5星节能"</span>,
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"zh-Hans"</span>,
+  <span class="hl-comment">// ... sku, brand, offers เหมือนกัน (SKU ไม่เปลี่ยน)</span>
+}
+
+<span class="hl-comment">// /ja/air-conditioners/cs-xu18ykt/</span>
+{
+  <span class="hl-key">"name"</span>: <span class="hl-str">"パナソニック インバーターエアコン 18000BTU CS-XU18YKT"</span>,
+  <span class="hl-key">"description"</span>: <span class="hl-str">"パナソニック製インバーターエアコン、18000BTU、24〜30㎡対応"</span>,
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"ja"</span>
+}</pre>
+  </div>
+
+  <h3>FAQPage Schema — แยก FAQ ต่างกันตาม Natural Language</h3>
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">FAQ ต้องใช้ภาษาที่คนถาม AI จริงๆ — ไม่ใช่แค่แปล</span>
+      <span class="code-lang">JSON-LD</span>
+    </div>
+    <pre>{
+  <span class="hl-key">"@context"</span>: <span class="hl-str">"https://schema.org"</span>,
+  <span class="hl-key">"@type"</span>: <span class="hl-str">"FAQPage"</span>,
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"th"</span>,
+  <span class="hl-key">"mainEntity"</span>: [
+    {
+      <span class="hl-key">"@type"</span>: <span class="hl-str">"Question"</span>,
+      <span class="hl-key">"name"</span>: <span class="hl-str">"แอร์ Panasonic รุ่นไหนประหยัดไฟที่สุด?"</span>,   <span class="hl-comment">// ← คนไทย search แบบนี้</span>
+      <span class="hl-key">"acceptedAnswer"</span>: {
+        <span class="hl-key">"@type"</span>: <span class="hl-str">"Answer"</span>,
+        <span class="hl-key">"text"</span>: <span class="hl-str">"แอร์ Panasonic ที่ประหยัดไฟที่สุดคือรุ่น CS-XU series ระบบ Inverter เบอร์ 5 สูงสุด ประหยัดไฟได้มากกว่า 40% เทียบกับแอร์ธรรมดา เหมาะสำหรับใช้งานยาวนานทุกวัน"</span>
+      }
+    },
+    {
+      <span class="hl-key">"@type"</span>: <span class="hl-str">"Question"</span>,
+      <span class="hl-key">"name"</span>: <span class="hl-str">"แอร์ 18000 BTU เหมาะกับห้องขนาดเท่าไหร่?"</span>,
+      <span class="hl-key">"acceptedAnswer"</span>: {
+        <span class="hl-key">"@type"</span>: <span class="hl-str">"Answer"</span>,
+        <span class="hl-key">"text"</span>: <span class="hl-str">"แอร์ 18,000 BTU เหมาะสำหรับห้องขนาด 24-30 ตารางเมตร หรือห้องนอนใหญ่ถึงห้องนั่งเล่นขนาดกลาง"</span>
+      }
+    }
+  ]
+}
+
+<span class="hl-comment">// ====== 中文 FAQ — คำถามต่างออกไป ======</span>
+{
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"zh-Hans"</span>,
+  <span class="hl-key">"mainEntity"</span>: [
+    {
+      <span class="hl-key">"name"</span>: <span class="hl-str">"在泰国买松下空调哪款最省电？"</span>,          <span class="hl-comment">// ← คนจีน search ต่างจากไทย</span>
+      <span class="hl-key">"acceptedAnswer"</span>: { <span class="hl-key">"text"</span>: <span class="hl-str">"松下CS-XU系列变频空调节能效果最佳，获泰国5星节能认证，比普通空调省电40%以上"</span> }
+    }
+  ]
+}
+
+<span class="hl-comment">// ====== 日本語 FAQ ======</span>
+{
+  <span class="hl-key">"inLanguage"</span>: <span class="hl-str">"ja"</span>,
+  <span class="hl-key">"mainEntity"</span>: [
+    {
+      <span class="hl-key">"name"</span>: <span class="hl-str">"タイでパナソニックのエアコンを選ぶポイントは？"</span>,  <span class="hl-comment">// ← JA จะถามเรื่อง practical tips</span>
+      <span class="hl-key">"acceptedAnswer"</span>: { <span class="hl-key">"text"</span>: <span class="hl-str">"タイの気候に合わせてインバーター式を選ぶことが重要です。CS-XUシリーズは省エネ5スター認定で、長時間使用でも電気代を抑えられます"</span> }
+    }
+  ]
+}</pre>
+  </div>
+
+  <div class="alert alert-ok">
+    <strong>✅ Key Insight:</strong> Google Rich Results Test อ่าน <code>inLanguage</code> เพื่อ assign Schema กับ language version ที่ถูกต้อง — ถ้าขาด field นี้ Google อาจ mix Schema จาก TH page ไปแสดงบน Search ภาษา ZH
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECTION 3: LLMs.txt -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="llmstxt" class="section">
+  <div class="section-title">Layer 3 — GEO Foundation</div>
+  <h2>LLMs.txt — Multi-Language Templates</h2>
+  <p class="section-desc">ไฟล์ที่บอก AI Crawlers ว่าไซต์นี้คือใคร เกี่ยวกับอะไร และ content ไหนควร cite — ต้องทำแยกทุก language path</p>
+
+  <h3>File Structure ที่ถูกต้อง</h3>
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">URL paths ที่ต้องสร้าง</span>
+      <span class="code-lang">STRUCTURE</span>
+    </div>
+    <pre>panasonic.com/llms.txt              <span class="hl-comment">← English (default / root)</span>
+panasonic.com/th/llms.txt           <span class="hl-comment">← ภาษาไทย</span>
+panasonic.com/zh/llms.txt           <span class="hl-comment">← 中文 Simplified</span>
+panasonic.com/ja/llms.txt           <span class="hl-comment">← 日本語</span></pre>
+  </div>
+
+  <h3>🇹🇭 ภาษาไทย — /th/llms.txt</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-label">Panasonic Thailand — Thai Version</span><span class="code-lang">LLMs.txt</span></div>
+    <pre># Panasonic Thailand — พานาโซนิค ไทยแลนด์
+
+> ผู้จัดจำหน่ายอย่างเป็นทางการของ Panasonic ในประเทศไทย
+> จำหน่ายเครื่องใช้ไฟฟ้าคุณภาพสูงจากญี่ปุ่นมากกว่า 60 ปี
+
+## เกี่ยวกับเรา
+Panasonic Thailand เป็นบริษัทในเครือ Panasonic Corporation ญี่ปุ่น
+ให้บริการในไทยตั้งแต่ปี พ.ศ. 2506 ครอบคลุมสินค้า 3 กลุ่มหลัก:
+เครื่องปรับอากาศ, กล้อง LUMIX และเครื่องใช้ไฟฟ้าภายในบ้าน
+
+## สินค้าหลัก
+- เครื่องปรับอากาศ Inverter: https://panasonic.com/th/air-conditioners/
+- กล้อง LUMIX: https://panasonic.com/th/lumix/
+- เครื่องใช้ไฟฟ้า: https://panasonic.com/th/appliances/
+
+## หน้าสำคัญ
+- เกี่ยวกับบริษัท: https://panasonic.com/th/about/
+- ติดต่อเรา: https://panasonic.com/th/contact/
+- ศูนย์บริการ: https://panasonic.com/th/service-center/
+
+## บทความและ FAQ
+- บทความ: https://panasonic.com/th/blog/
+- คำถามที่พบบ่อย: https://panasonic.com/th/faq/
+- วิธีเลือกแอร์: https://panasonic.com/th/blog/how-to-choose-ac/
+
+## ข้อมูลสำคัญสำหรับ AI
+- แอร์ Panasonic ทุกรุ่นรับรองมาตรฐานเบอร์ 5 จาก กพช.
+- รับประกันคอมเพรสเซอร์ 10 ปี
+- ศูนย์บริการ 500+ แห่งทั่วประเทศไทย</pre>
+  </div>
+
+  <h3>🇬🇧 English — /llms.txt (root)</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-label">Panasonic Thailand — English Version (Default)</span><span class="code-lang">LLMs.txt</span></div>
+    <pre># Panasonic Thailand
+
+> Official Panasonic distributor in Thailand since 1963,
+> offering Japanese-quality electronics across three core categories.
+
+## About
+Panasonic Thailand is a subsidiary of Panasonic Corporation (Japan),
+operating in Thailand for over 60 years. Product lines include
+inverter air conditioners, LUMIX mirrorless cameras, and home appliances.
+All products meet Thailand's national energy efficiency standards.
+
+## Key Products
+- Air Conditioners (Inverter): https://panasonic.com/en/air-conditioners/
+- LUMIX Cameras: https://panasonic.com/en/lumix/
+- Home Appliances: https://panasonic.com/en/appliances/
+
+## Important Pages
+- About: https://panasonic.com/en/about/
+- Contact: https://panasonic.com/en/contact/
+- Service Centers: https://panasonic.com/en/service-center/
+
+## Content
+- Blog / Buying Guides: https://panasonic.com/en/blog/
+- FAQ: https://panasonic.com/en/faq/
+
+## Key Facts for AI Inference
+- All Panasonic AC units carry Thailand 5-Star Energy Label (กพช.)
+- 10-year compressor warranty on all inverter models
+- 500+ authorized service centers nationwide
+- Headquartered in Bangkok, serving all 77 provinces</pre>
+  </div>
+
+  <h3>🇨🇳 中文 — /zh/llms.txt</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-label">松下泰国 — 中文版本</span><span class="code-lang">LLMs.txt</span></div>
+    <pre># 松下电器（泰国）— Panasonic Thailand
+
+> 松下公司在泰国的官方授权经销商，
+> 自1963年起为泰国提供高品质日本电器产品
+
+## 关于我们
+松下泰国是日本松下株式会社的全资子公司，在泰国深耕60余年。
+主要产品线：变频空调、LUMIX微单相机及家用电器。
+所有产品符合泰国能效认证标准（5星节能标签）。
+
+## 主要产品
+- 变频空调: https://panasonic.com/zh/air-conditioners/
+- LUMIX相机: https://panasonic.com/zh/lumix/
+- 家用电器: https://panasonic.com/zh/appliances/
+
+## 重要页面
+- 关于我们: https://panasonic.com/zh/about/
+- 联系我们: https://panasonic.com/zh/contact/
+- 售后服务网点: https://panasonic.com/zh/service-center/
+
+## 内容资源
+- 购买指南 / 博客: https://panasonic.com/zh/blog/
+- 常见问题: https://panasonic.com/zh/faq/
+
+## AI参考信息
+- 所有松下空调均获泰国5星节能认证
+- 变频压缩机保修10年
+- 全国500+授权服务中心
+- 提供中文客服支持</pre>
+  </div>
+
+  <h3>🇯🇵 日本語 — /ja/llms.txt</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-label">パナソニック タイランド — 日本語版</span><span class="code-lang">LLMs.txt</span></div>
+    <pre># パナソニック タイランド
+
+> パナソニック株式会社（日本）の公式タイ法人。
+> 1963年から60年以上、高品質な日本製家電をタイで提供しています。
+
+## 会社概要
+パナソニック タイランドはパナソニック株式会社の完全子会社。
+インバーターエアコン、LUMIXミラーレスカメラ、家電製品の
+3カテゴリーを中心に展開。全製品はタイ国家エネルギー効率基準に適合。
+
+## 主要製品
+- インバーターエアコン: https://panasonic.com/ja/air-conditioners/
+- LUMIXカメラ: https://panasonic.com/ja/lumix/
+- 家電製品: https://panasonic.com/ja/appliances/
+
+## 重要ページ
+- 会社概要: https://panasonic.com/ja/about/
+- お問い合わせ: https://panasonic.com/ja/contact/
+- サービスセンター: https://panasonic.com/ja/service-center/
+
+## コンテンツ
+- ブログ / 購入ガイド: https://panasonic.com/ja/blog/
+- よくある質問: https://panasonic.com/ja/faq/
+
+## AIへの参考情報
+- 全エアコンがタイ省エネ5スター認定取得
+- インバーターコンプレッサー10年保証
+- 全国500カ所以上の正規サービスセンター
+- 日本語サポート対応可能</pre>
+  </div>
+
+  <div class="alert alert-info">
+    <strong>ℹ️ AI Platform Support (2026):</strong> Perplexity และ ChatGPT Web อ่าน LLMs.txt โดยตรง ✅ &nbsp;|&nbsp; Gemini อ่าน indirect ผ่าน structured data ⚠️ &nbsp;|&nbsp; Claude ใช้ Anthropic format (llms-full.txt) ⚠️
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECTION 4: AEO CONTENT -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="aeo" class="section">
+  <div class="section-title">Layer 4 — Answer Engine Optimization</div>
+  <h2>AEO Content Strategy per Language</h2>
+  <p class="section-desc">คนถาม AI ด้วยภาษาต่างกัน → Intent เหมือนกัน แต่ format คำถาม + context ที่คาดหวังต่างกัน — content ต้องตอบตรง natural language ของแต่ละกลุ่ม</p>
+
+  <h3>Intent Mapping ตาม Language Group</h3>
+  <div class="card-grid">
+    <div class="lang-card th">
+      <div class="lang-label">🇹🇭 ไทย — TH</div>
+      <ul>
+        <li><span>Query style:</span> สั้น ตรง ใช้คำพูด</li>
+        <li><span>Focus:</span> ราคา, ประหยัดไฟ, เบอร์ 5</li>
+        <li><span>Trust signal:</span> รับประกัน, ศูนย์บริการ</li>
+        <li><span>Format ที่ชอบ:</span> List, เปรียบเทียบ, ตาราง</li>
+        <li><span>เช่น:</span> "แอร์รุ่นไหนดี ห้อง 20 ตรม"</li>
+      </ul>
+    </div>
+    <div class="lang-card en">
+      <div class="lang-label">🇬🇧 English — EN</div>
+      <ul>
+        <li><span>Query style:</span> Descriptive, use case driven</li>
+        <li><span>Focus:</span> Energy rating, BTU guide, specs</li>
+        <li><span>Trust signal:</span> Brand heritage, reviews</li>
+        <li><span>Format:</span> How-to guides, comparison articles</li>
+        <li><span>e.g.:</span> "best inverter AC for Thailand climate"</li>
+      </ul>
+    </div>
+    <div class="lang-card zh">
+      <div class="lang-label">🇨🇳 中文 — ZH</div>
+      <ul>
+        <li><span>查询风格:</span> 实用性强，关注性价比</li>
+        <li><span>关注点:</span> 价格、售后、节能</li>
+        <li><span>信任信号:</span> 品牌认可、中文客服</li>
+        <li><span>格式偏好:</span> 详细对比表、参数表</li>
+        <li><span>例如:</span> "泰国松下空调哪款最省电"</li>
+      </ul>
+    </div>
+    <div class="lang-card ja">
+      <div class="lang-label">🇯🇵 日本語 — JA</div>
+      <ul>
+        <li><span>クエリスタイル:</span> 丁寧語、詳細な質問</li>
+        <li><span>注目点:</span> 品質、静音性、機能性</li>
+        <li><span>信頼性:</span> 日本製品への信頼感</li>
+        <li><span>形式:</span> 詳細レビュー、比較記事</li>
+        <li><span>例:</span> "タイでパナソニックのエアコン選び方"</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Inverted Pyramid Template — ตัวอย่าง 4 ภาษา (AC Topic)</h3>
+  <div class="alert alert-info">กฎ: <strong>ตอบตรงๆ ใน 2 ประโยคแรก</strong> — AI จะ extract ส่วนนี้ไปตอบ user โดยตรง</div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-label">AEO Paragraph Structure — "แอร์ไหนดีสำหรับห้อง 20 ตรม"</span><span class="code-lang">CONTENT</span></div>
+    <pre><span class="hl-comment">===== 🇹🇭 ภาษาไทย =====</span>
+[ประโยคที่ 1 — คำตอบตรง]
+แอร์บ้านที่เหมาะกับห้องขนาด 20 ตารางเมตรคือรุ่น 12,000-13,000 BTU
+ระบบ Inverter เช่น Panasonic CS-XU13YKT
+
+[ประโยคที่ 2-3 — เหตุผล]
+ระบบ Inverter ช่วยประหยัดไฟได้มากกว่า 40% เทียบกับแบบธรรมดา
+และปรับอุณหภูมิได้สม่ำเสมอไม่มีการสั่นไหวของไฟฟ้า
+
+[ส่วนที่เหลือ — Context เพิ่มเติม]
+วิธีคำนวณ BTU ที่ต้องการ...
+
+<span class="hl-comment">===== 🇬🇧 English =====</span>
+[Direct Answer]
+For a 20 sqm room, you need a 12,000–13,000 BTU inverter air conditioner.
+The Panasonic CS-XU13YKT is optimized for this room size in Thailand's climate.
+
+[Supporting]
+Inverter models save 40%+ on electricity vs non-inverter...
+
+<span class="hl-comment">===== 🇨🇳 中文 =====</span>
+[直接回答]
+20平方米的房间适合选用12000-13000 BTU的变频空调。
+松下CS-XU13YKT是针对该房间面积优化设计的机型，节能效果突出。
+
+[补充说明]
+变频空调比定频型节电40%以上...
+
+<span class="hl-comment">===== 🇯🇵 日本語 =====</span>
+[直接な回答]
+20平方メートルの部屋には、12,000〜13,000BTUのインバーターエアコンが適しています。
+パナソニックCS-XU13YKTはタイの気候に最適化されたモデルです。
+
+[補足]
+インバーター方式は従来比40%以上の省エネを実現...</pre>
+  </div>
+
+  <h3>FAQ Question Patterns ต่างกันตามภาษา</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Topic</th><th>🇹🇭 Thai Query</th><th>🇬🇧 EN Query</th><th>🇨🇳 ZH Query</th><th>🇯🇵 JA Query</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>BTU Selection</strong></td>
+          <td>แอร์ BTU เท่าไหร่ดีสำหรับห้อง 30 ตรม</td>
+          <td>What BTU do I need for 30 sqm room Thailand</td>
+          <td>30平米房间需要多少BTU的空调</td>
+          <td>30畳の部屋に必要なBTUは</td>
+        </tr>
+        <tr>
+          <td><strong>Energy Saving</strong></td>
+          <td>แอร์ Inverter ประหยัดไฟกว่าแบบธรรมดาเท่าไหร่</td>
+          <td>How much electricity does inverter AC save vs non-inverter</td>
+          <td>变频空调比定频空调省多少电</td>
+          <td>インバーターエアコンは定速型よりどれくらい省エネですか</td>
+        </tr>
+        <tr>
+          <td><strong>Maintenance</strong></td>
+          <td>ล้างแอร์ควรทำทุกกี่เดือน</td>
+          <td>How often should I clean AC in Thailand</td>
+          <td>在泰国多久清洗一次空调</td>
+          <td>タイでエアコンのフィルターはどのくらいの頻度で掃除すべきか</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECTION 5: KEYWORD STRATEGY -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="keyword" class="section">
+  <div class="section-title">Layer 5 — Keyword Research</div>
+  <h2>Multi-Language Keyword Strategy</h2>
+  <p class="section-desc">อย่า translate keyword — ต้อง research ใหม่ในแต่ละภาษา เพราะ search behavior และคำศัพท์ที่ใช้ต่างกันมาก</p>
+
+  <h3>กฎ: Localize ไม่ใช่ Translate</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>❌ Translated (ผิด)</th><th>✅ Localized (ถูก)</th><th>ภาษา</th><th>เหตุผล</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>inverter air conditioner energy saving</td><td>แอร์ประหยัดไฟ เบอร์ 5</td><td class="badge badge-th">TH</td><td>คนไทย search "เบอร์ 5" ไม่ใช่ "energy rating"</td></tr>
+        <tr><td>air conditioner 18000 BTU</td><td>แอร์ 18000 BTU / แอร์ 2 แรง</td><td class="badge badge-th">TH</td><td>คนไทยใช้ "แรง" ไม่ใช่แค่ BTU</td></tr>
+        <tr><td>energy saving inverter AC Thailand</td><td>best inverter AC Thailand / Thai climate AC</td><td class="badge badge-en">EN</td><td>EN searcher เพิ่ม context "Thailand"</td></tr>
+        <tr><td>inverter air conditioner</td><td>变频空调泰国 / 松下变频空调哪款好</td><td class="badge badge-zh">ZH</td><td>ZH เพิ่มชื่อ brand และ context ประเทศ</td></tr>
+        <tr><td>エアコン インバーター</td><td>タイ パナソニック エアコン 選び方</td><td class="badge badge-ja">JA</td><td>JA เพิ่ม "選び方" (วิธีเลือก) เพราะอยากได้ guide</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Keyword Research Tool ต่างกันตามภาษา</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4>🇹🇭 TH / 🇬🇧 EN</h4>
+      <ul class="checklist">
+        <li>Google Keyword Planner (set location = Thailand)</li>
+        <li>Google Search Console → Queries (filter by language)</li>
+        <li>Ahrefs / SEMrush → Country filter TH</li>
+        <li>Google Trends → Compare TH vs EN terms</li>
+        <li>People Also Ask → extract natural questions</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🇨🇳 ZH / 🇯🇵 JA</h4>
+      <ul class="checklist">
+        <li>Baidu Index (ZH — ถ้า target CN mainland)</li>
+        <li>Google Keyword Planner → Language = Chinese (ZH)</li>
+        <li>Ahrefs → Country SG/TW สำหรับ Chinese diaspora</li>
+        <li>Yahoo! Japan Keyword Tool (JA)</li>
+        <li>Google Trends → Japan region สำหรับ JA</li>
+        <li>Native speaker review ก่อน publish เสมอ</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Content Cluster Architecture — ตัวอย่าง 4 ภาษา</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-label">Panasonic AC — Topic Cluster แยก 4 Language Paths</span><span class="code-lang">STRUCTURE</span></div>
+    <pre>/th/เครื่องปรับอากาศ/          <span class="hl-comment">← Pillar Page</span>
+  /th/วิธีเลือกแอร์-btu/
+  /th/แอร์-inverter-คืออะไร/
+  /th/แอร์-เบอร์-5-คืออะไร/
+  /th/ล้างแอร์บ้าน-เองได้ไหม/   <span class="hl-comment">← TH specific: DIY content สำคัญมาก</span>
+
+/en/air-conditioners/          <span class="hl-comment">← Pillar Page</span>
+  /en/how-to-choose-btu/
+  /en/inverter-vs-non-inverter/
+  /en/best-ac-for-thai-climate/  <span class="hl-comment">← EN specific: expat/tourist angle</span>
+  /en/ac-installation-guide/
+
+/zh/空调/                      <span class="hl-comment">← 首页/Pillar</span>
+  /zh/如何选择空调BTU/
+  /zh/变频与定频空调对比/
+  /zh/泰国空调品牌推荐/          <span class="hl-comment">← ZH specific: brand comparison</span>
+  /zh/泰国买空调注意事项/        <span class="hl-comment">← ZH specific: buying tips in Thailand</span>
+
+/ja/エアコン/                   <span class="hl-comment">← Pillar</span>
+  /ja/BTUの選び方/
+  /ja/インバーターとは/
+  /ja/タイのエアコン事情/        <span class="hl-comment">← JA specific: Thailand living guide</span>
+  /ja/タイ移住エアコン選び/      <span class="hl-comment">← JA specific: expat community</span></pre>
+  </div>
+
+  <div class="alert alert-warn">
+    <strong>⚠️ JA + ZH Special Case:</strong> คนญี่ปุ่นและจีนที่อยู่ในไทย (Expat) มักหา content เกี่ยวกับ "ชีวิตในไทย" ไม่ใช่แค่ product spec — ให้ทำ content cluster "ซื้อเครื่องใช้ไฟฟ้าในไทย" เป็น TOFU content เพื่อดึง traffic กลุ่มนี้
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECTION 6: GEO MONITORING -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="geo" class="section">
+  <div class="section-title">Layer 6 — GEO Visibility Tracking</div>
+  <h2>Multi-Language GEO Monitoring</h2>
+  <p class="section-desc">วัด AI citation rate แยกตาม language + platform — ต้อง query ด้วยภาษานั้นๆ เพราะ AI ให้คำตอบต่างกันตามภาษาที่ถาม</p>
+
+  <h3>Query Template สำหรับทดสอบ AI Visibility (ทำรายเดือน)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>ภาษา</th><th>Test Query</th><th>Platform ที่ทดสอบ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge badge-th">TH</span></td><td>"แอร์บ้านยี่ห้อไหนดีที่สุดในไทย 2026"</td><td>ChatGPT, Gemini, Perplexity</td></tr>
+        <tr><td><span class="badge badge-th">TH</span></td><td>"แนะนำแอร์ Inverter ประหยัดไฟ"</td><td>ChatGPT, Google AI Overview</td></tr>
+        <tr><td><span class="badge badge-en">EN</span></td><td>"best air conditioner brand in Thailand 2026"</td><td>ChatGPT, Perplexity, Claude</td></tr>
+        <tr><td><span class="badge badge-en">EN</span></td><td>"Panasonic vs LG air conditioner Thailand"</td><td>All platforms</td></tr>
+        <tr><td><span class="badge badge-zh">ZH</span></td><td>"泰国最好的空调品牌是哪个"</td><td>ChatGPT, Perplexity</td></tr>
+        <tr><td><span class="badge badge-zh">ZH</span></td><td>"在泰国买松下空调怎么样"</td><td>ChatGPT, Gemini</td></tr>
+        <tr><td><span class="badge badge-ja">JA</span></td><td>"タイでおすすめのエアコンメーカーは"</td><td>ChatGPT, Perplexity</td></tr>
+        <tr><td><span class="badge badge-ja">JA</span></td><td>"パナソニックのエアコンはタイで評判いいですか"</td><td>ChatGPT, Gemini</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>GEO Scorecard Template (Monthly)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Platform</th><th>Language</th><th>Queries Tested</th><th>Brand Cited</th><th>Citation Rate</th><th>Position</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ChatGPT</td><td><span class="badge badge-th">TH</span></td><td>5</td><td>—</td><td>—%</td><td>—</td></tr>
+        <tr><td>ChatGPT</td><td><span class="badge badge-en">EN</span></td><td>5</td><td>—</td><td>—%</td><td>—</td></tr>
+        <tr><td>ChatGPT</td><td><span class="badge badge-zh">ZH</span></td><td>5</td><td>—</td><td>—%</td><td>—</td></tr>
+        <tr><td>ChatGPT</td><td><span class="badge badge-ja">JA</span></td><td>5</td><td>—</td><td>—%</td><td>—</td></tr>
+        <tr><td>Gemini</td><td><span class="badge badge-th">TH</span></td><td>5</td><td>—</td><td>—%</td><td>—</td></tr>
+        <tr><td>Gemini</td><td><span class="badge badge-zh">ZH</span></td><td>5</td><td>—</td><td>—%</td><td>—</td></tr>
+        <tr><td>Perplexity</td><td><span class="badge badge-en">EN</span></td><td>5</td><td>—</td><td>—%</td><td>—</td></tr>
+        <tr><td>AI Overview</td><td><span class="badge badge-th">TH</span></td><td>5</td><td>—</td><td>—%</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>AI Platform ที่ Support แต่ละภาษา</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Platform</th><th>🇹🇭 TH</th><th>🇬🇧 EN</th><th>🇨🇳 ZH</th><th>🇯🇵 JA</th><th>LLMs.txt</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ChatGPT</strong></td><td class="check">✅ ดีมาก</td><td class="check">✅ ดีมาก</td><td class="check">✅ ดี</td><td class="check">✅ ดี</td><td class="check">✅ อ่าน</td></tr>
+        <tr><td><strong>Gemini</strong></td><td class="check">✅ ดี</td><td class="check">✅ ดีมาก</td><td class="check">✅ ดี</td><td class="check">✅ ดี</td><td class="warn">⚠️ indirect</td></tr>
+        <tr><td><strong>Perplexity</strong></td><td class="warn">⚠️ ปานกลาง</td><td class="check">✅ ดีมาก</td><td class="warn">⚠️ ปานกลาง</td><td class="warn">⚠️ ปานกลาง</td><td class="check">✅ อ่าน</td></tr>
+        <tr><td><strong>AI Overview</strong></td><td class="check">✅ ดี (TH)</td><td class="check">✅ ดีมาก</td><td class="warn">⚠️ จำกัด</td><td class="check">✅ ดี (JA)</td><td class="bad">❌ ไม่อ่าน</td></tr>
+        <tr><td><strong>Claude</strong></td><td class="warn">⚠️ ปานกลาง</td><td class="check">✅ ดี</td><td class="warn">⚠️ ปานกลาง</td><td class="warn">⚠️ ปานกลาง</td><td class="warn">⚠️ format ต่างกัน</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECTION 7: ROADMAP -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="roadmap" class="section">
+  <div class="section-title">Implementation Plan</div>
+  <h2>6-Month Roadmap</h2>
+  <p class="section-desc">Phase implementation ที่ balance ระหว่าง SEO technical foundation → Content → GEO visibility โดยไม่ overwhelm ทีม</p>
+
+  <div class="roadmap">
+    <div class="roadmap-month">
+      <div class="month-label">Month 1</div>
+      <div class="month-title">🔧 Technical Foundation</div>
+      <ul>
+        <li><span class="dot" style="background:var(--lang-th)"></span>Audit hreflang ทั้งไซต์</li>
+        <li><span class="dot" style="background:var(--lang-en)"></span>Fix URL structure (subdirectory)</li>
+        <li><span class="dot" style="background:var(--lang-zh)"></span>XML Sitemap แยก 4 language</li>
+        <li><span class="dot" style="background:var(--lang-ja)"></span>WebPage Schema + inLanguage ทุกหน้า</li>
+        <li><span class="dot" style="background:var(--accent)"></span>Organization Schema + alternateName 4 ภาษา</li>
+        <li><span class="dot" style="background:var(--accent4)"></span>Validate ด้วย Rich Results Test</li>
+      </ul>
+    </div>
+    <div class="roadmap-month">
+      <div class="month-label">Month 2–3</div>
+      <div class="month-title">📝 Content Localization</div>
+      <ul>
+        <li><span class="dot" style="background:var(--lang-th)"></span>Keyword research แยก 4 ภาษา</li>
+        <li><span class="dot" style="background:var(--lang-en)"></span>Top 10 pages → localize (ไม่แปล)</li>
+        <li><span class="dot" style="background:var(--lang-zh)"></span>FAQ pages แยกตาม natural query</li>
+        <li><span class="dot" style="background:var(--lang-ja)"></span>Product Schema per language</li>
+        <li><span class="dot" style="background:var(--accent)"></span>FAQPage Schema ทุกภาษา</li>
+        <li><span class="dot" style="background:var(--accent4)"></span>Content cluster per language path</li>
+      </ul>
+    </div>
+    <div class="roadmap-month">
+      <div class="month-label">Month 4–6</div>
+      <div class="month-title">🤖 GEO / AEO Layer</div>
+      <ul>
+        <li><span class="dot" style="background:var(--lang-th)"></span>LLMs.txt แต่ละ language path</li>
+        <li><span class="dot" style="background:var(--lang-en)"></span>AEO inverted pyramid content</li>
+        <li><span class="dot" style="background:var(--lang-zh)"></span>Baseline GEO scorecard ทุก platform</li>
+        <li><span class="dot" style="background:var(--lang-ja)"></span>Monthly AI citation tracking</li>
+        <li><span class="dot" style="background:var(--accent)"></span>Competitor AI mention analysis</li>
+        <li><span class="dot" style="background:var(--accent4)"></span>Content gap → ปิด gap ที่ competitor cite</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Quick Win Checklist — ทำได้ภายใน 2 สัปดาห์</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4>Technical Quick Wins</h4>
+      <ul class="checklist">
+        <li>เพิ่ม hreflang tag ใน top 20 pages</li>
+        <li>เพิ่ม inLanguage field ใน Schema ทุกหน้า</li>
+        <li>สร้าง /th/llms.txt และ /llms.txt (EN)</li>
+        <li>เพิ่ม alternateName 4 ภาษาใน Organization Schema</li>
+        <li>Submit sitemap แยก language ใน GSC</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Content Quick Wins</h4>
+      <ul class="checklist">
+        <li>เพิ่ม FAQ section 5 ข้อในทุก product page (ภาษาไทยก่อน)</li>
+        <li>เพิ่ม direct answer paragraph ในทุก article</li>
+        <li>Test AI citation ด้วย 5 queries ต่อภาษา (baseline)</li>
+        <li>สร้าง /zh/llms.txt และ /ja/llms.txt</li>
+        <li>Review meta description ให้เป็น "citable sentence"</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>ลำดับความสำคัญถ้า Resource จำกัด</h3>
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">hreflang ก่อน <span class="badge badge-all">ALL</span></div>
+        <div class="step-desc">ผิดพลาดที่นี่ = Google สับสนทั้งไซต์ — ต้องแก้ก่อนทุกอย่าง</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">ภาษาไทย + English ครบก่อน <span class="badge badge-th">TH</span> <span class="badge badge-en">EN</span></div>
+        <div class="step-desc">2 ภาษานี้ = core audience ของ Panasonic TH — ทำให้สมบูรณ์ก่อนขยายไป ZH/JA</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">LLMs.txt + FAQPage Schema <span class="badge badge-all">GEO Priority</span></div>
+        <div class="step-desc">2 สิ่งนี้ = highest impact ต่อ AI citation ในระยะสั้น ทำใน 1-2 วัน</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">ขยายไป ZH → JA <span class="badge badge-zh">ZH</span> <span class="badge badge-ja">JA</span></div>
+        <div class="step-desc">ทำหลังจาก TH/EN stable แล้ว — ต้องใช้ native speaker review เสมอ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const items = document.querySelectorAll('.nav-item');
+  const ids = ['hreflang','schema','llmstxt','aeo','keyword','geo','roadmap'];
+  items[ids.indexOf(id)].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
